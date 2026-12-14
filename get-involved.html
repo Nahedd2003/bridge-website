@@ -8,12 +8,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <nav>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="community.html">Community</a>
     <a href="get-involved.html">Get Involved</a>
 </nav>
+
 <main>
     <h1>Get Involved</h1>
     <p>Whether you're looking for a helping hand or hoping to offer one, there's a place for you at BRIDGE.</p>
@@ -21,8 +23,8 @@
 
     <h2>Find a Guide</h2>
     <p>Tell us what kind of support you're looking for, and we'll help match you with a Guide who can offer relevant guidance as you settle into a new city.</p>
-<main>
-    <form>
+
+    <form id="guide-form">
         <label for="guide-name">Your Name:</label>
         <input type="text" id="guide-name" name="name" required>
 
@@ -37,12 +39,13 @@
         </select>
 
         <button type="submit">Request Guidance</button>
+        <p id="guide-message" role="status"></p>
     </form>
 
     <h2>Become a Volunteer</h2>
     <p>Share your experience, knowledge or local insights and help international students and interns navigate life in a new city.</p>
 
-    <form>
+    <form id="volunteer-form">
         <label for="volunteer-name">Your Name:</label>
         <input type="text" id="volunteer-name" name="name" required>
 
@@ -53,7 +56,9 @@
         <textarea id="volunteer-interest" name="interest" rows="3" required></textarea>
 
         <button type="submit">Apply to Volunteer</button>
+        <p id="volunteer-message" role="status"></p>
     </form>
+</main>
 
 <footer>
     <h2>Contact Us</h2>
@@ -61,5 +66,26 @@
     <a href="mailto:hello@bridge.example">hello@bridge.example</a>
     <p>© 2026 BRIDGE. Connecting students and interns.</p>
 </footer>
+
+<script>
+    const guideForm = document.getElementById("guide-form");
+
+    guideForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("guide-message").textContent =
+            "Thank you! Your guidance request has been recorded in this demo.";
+        guideForm.reset();
+    });
+
+    const volunteerForm = document.getElementById("volunteer-form");
+
+    volunteerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("volunteer-message").textContent =
+            "Thank you for your interest in volunteering with BRIDGE!";
+        volunteerForm.reset();
+    });
+</script>
+
 </body>
 </html>
