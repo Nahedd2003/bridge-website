@@ -4,215 +4,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover BRIDGE community events for international students and interns, from welcome meetups to cultural exchange.">
+    <meta name="description" content="Discover BRIDGE community events for international students and interns.">
     <title>BRIDGE | Community & Events</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .community-hero {
-            background: #f0e2d9;
-            color: #292323;
-            padding: 90px 10%;
-            border-bottom: 1px solid #d9c4b8;
+        body.community-page {
+            background: #ffffff;
         }
 
-        .community-hero h1 {
-            max-width: 750px;
+        body.community-page .community-hero {
+            background: #26352d !important;
+            color: #f7f6f1 !important;
+            padding: 85px 10%;
+        }
+
+        body.community-page .community-hero h1 {
+            color: #f7f6f1 !important;
             font-size: clamp(3rem, 7vw, 5.5rem);
-            line-height: 1;
-            letter-spacing: -3px;
-            color: #642f3c;
+            line-height: 1.05;
             margin: 25px 0;
         }
 
-        .community-hero p {
+        body.community-page .community-hero p {
+            color: #f7f6f1 !important;
             max-width: 580px;
-            font-size: 1.1rem;
             line-height: 1.8;
-            color: #514747;
         }
 
-        .community-label {
+        body.community-page .community-label {
+            color: #a8b5a0 !important;
             text-transform: uppercase;
             letter-spacing: 3px;
             font-size: 0.75rem;
             font-weight: bold;
-            color: #925b68;
         }
 
-        .community-section {
+        body.community-page .community-section {
+            background: #ffffff !important;
             max-width: 1100px;
-            margin: 75px auto;
+            margin: 70px auto;
             padding: 0 25px;
         }
 
-        .community-section > h2,
-        .event-form-section h2,
-        .community-cta h2 {
-            color: #642f3c;
+        body.community-page .community-section h2 {
+            color: #26352d !important;
             font-size: 2.2rem;
-            letter-spacing: -1px;
         }
 
-        .community-intro {
-            color: #716665;
+        body.community-page .community-intro {
+            color: #526b59 !important;
             line-height: 1.8;
             max-width: 650px;
         }
 
-        .event-grid {
+        body.community-page .event-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 24px;
             margin-top: 35px;
         }
 
-        .event-card {
-            padding: 38px;
-            min-height: 260px;
-            border-radius: 4px;
-            border-top: 5px solid #925b68;
-            background: #f7f1ed;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        body.community-page .event-card {
+            background: #f7f6f1 !important;
+            padding: 35px;
+            border-top: 5px solid #a8b5a0;
+            border-radius: 8px;
             transition: transform 0.2s ease;
         }
 
-        .event-card:last-child {
-            background: #e9e1e4;
-            border-top-color: #6d4657;
+        body.community-page .event-card:last-child {
+            background: #ffffff !important;
+            border: 1px solid #dfe4dc;
+            border-top: 5px solid #526b59;
         }
 
-        .event-card:hover {
+        body.community-page .event-card:hover {
             transform: translateY(-5px);
         }
 
-        .event-number {
+        body.community-page .event-number {
+            color: #526b59 !important;
             font-size: 0.75rem;
-            letter-spacing: 2px;
             font-weight: bold;
-            color: #925b68;
+            letter-spacing: 2px;
         }
 
-        .event-card h3 {
+        body.community-page .event-card h3 {
+            color: #26352d !important;
             font-size: 1.7rem;
             line-height: 1.2;
-            color: #642f3c;
-            margin: 28px 0 15px;
+            margin: 25px 0 15px;
         }
 
-        .event-card p {
-            color: #514747;
+        body.community-page .event-card p {
+            color: #526b59 !important;
             line-height: 1.8;
         }
 
-        .event-form-section {
-            background: #f0e2d9;
+        body.community-page .event-form-section {
+            background: #ffffff !important;
+            border: 1px solid #dfe4dc;
             max-width: 850px;
-            margin: 75px auto;
-            padding: 55px;
+            margin: 70px auto;
+            padding: 45px;
+            border-radius: 8px;
         }
 
-        #event-form {
+        body.community-page .event-form-section h2 {
+            color: #26352d !important;
+            font-size: 2.2rem;
+        }
+
+        body.community-page #event-form {
             display: grid;
             gap: 13px;
-            margin-top: 30px;
+            margin-top: 25px;
         }
 
-        #event-form label {
-            color: #642f3c;
+        body.community-page #event-form label {
+            color: #26352d !important;
             font-weight: 600;
             margin-top: 10px;
         }
 
-        #event-form input,
-        #event-form select {
-            box-sizing: border-box;
+        body.community-page #event-form input,
+        body.community-page #event-form select {
             width: 100%;
-            padding: 15px;
-            border: 1px solid #cdb8b1;
-            border-radius: 3px;
-            background: #fffdfa;
-            color: #292323;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #dfe4dc;
+            border-radius: 6px;
+            background: #f7f6f1 !important;
+            color: #26352d !important;
             font: inherit;
         }
 
-        #event-form input:focus,
-        #event-form select:focus {
-            outline: 2px solid #925b68;
-        }
-
-        #event-form button {
+        body.community-page #event-form button {
             margin-top: 18px;
-            padding: 16px 24px;
-            background: #642f3c;
-            color: white;
-            border: 1px solid #642f3c;
-            border-radius: 3px;
+            padding: 15px 24px;
+            background: #24543b !important;
+            color: #ffffff !important;
+            border: none;
+            border-radius: 6px;
             font: inherit;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s ease;
         }
 
-        #event-form button:hover {
-            background: #47202b;
+        body.community-page #event-form button:hover {
+            background: #26352d !important;
         }
 
-        #event-message {
-            color: #642f3c;
+        body.community-page #event-message {
+            color: #26352d !important;
             font-weight: 600;
-            margin-top: 18px;
         }
 
-        .community-cta {
+        body.community-page .community-cta {
+            background: #26352d !important;
             text-align: center;
-            padding: 55px 20px 85px;
+            padding: 55px 20px 65px;
         }
 
-        .community-cta p {
-            color: #716665;
+        body.community-page .community-cta h2 {
+            color: #f7f6f1 !important;
+            font-size: 2.2rem;
+        }
+
+        body.community-page .community-cta p {
+            color: #f7f6f1 !important;
             line-height: 1.8;
         }
 
-        .community-cta a {
+        body.community-page .community-cta a {
             display: inline-block;
             margin-top: 18px;
-            padding: 15px 25px;
-            background: #925b68;
-            color: white;
+            padding: 14px 25px;
+            background: #f7f6f1 !important;
+            color: #26352d !important;
             text-decoration: none;
-            border-radius: 3px;
+            border-radius: 6px;
             font-weight: 600;
         }
 
-        .community-cta a:hover {
-            background: #642f3c;
+        body.community-page .community-cta a:hover {
+            background: #a8b5a0 !important;
+        }
+
+        body.community-page footer {
+            background: #26352d !important;
+            color: #f7f6f1 !important;
+        }
+
+        body.community-page footer h2,
+        body.community-page footer p,
+        body.community-page footer a {
+            color: #f7f6f1 !important;
         }
 
         @media (max-width: 650px) {
-            .community-hero {
-                padding: 65px 25px;
+            body.community-page .community-hero {
+                padding: 60px 25px;
             }
 
-            .community-hero h1 {
-                letter-spacing: -1px;
-            }
-
-            .event-grid {
+            body.community-page .event-grid {
                 grid-template-columns: 1fr;
             }
 
-            .event-form-section {
+            body.community-page .event-form-section {
                 margin: 40px 15px;
-                padding: 30px 22px;
+                padding: 25px 20px;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="community-page">
 
 <nav>
     <a href="index.html">Home</a>
@@ -243,27 +251,23 @@
         <div class="event-grid">
 
             <article class="event-card">
-                <div>
-                    <span class="event-number">01 / MEET & CONNECT</span>
-                    <h3>International Welcome Meetup</h3>
-                    <p>
-                        New faces, good coffee and conversations that make
-                        settling into a new city a little easier.
-                        Come meet people who are starting a similar journey.
-                    </p>
-                </div>
+                <span class="event-number">01 / MEET & CONNECT</span>
+                <h3>International Welcome Meetup</h3>
+                <p>
+                    New faces, good coffee and conversations that make
+                    settling into a new city a little easier.
+                    Come meet people who are starting a similar journey.
+                </p>
             </article>
 
             <article class="event-card">
-                <div>
-                    <span class="event-number">02 / SHARE & DISCOVER</span>
-                    <h3>Culture Exchange Evening</h3>
-                    <p>
-                        Share traditions, stories, music and perspectives
-                        from different parts of the world in a relaxed,
-                        welcoming atmosphere.
-                    </p>
-                </div>
+                <span class="event-number">02 / SHARE & DISCOVER</span>
+                <h3>Culture Exchange Evening</h3>
+                <p>
+                    Share traditions, stories, music and perspectives
+                    from different parts of the world in a relaxed,
+                    welcoming atmosphere.
+                </p>
             </article>
 
         </div>
@@ -278,38 +282,22 @@
 
         <form id="event-form">
             <label for="event-name">Your name</label>
-            <input
-                type="text"
-                id="event-name"
-                name="name"
-                placeholder="Enter your name"
-                required
-            >
+            <input type="text" id="event-name" placeholder="Enter your name" required>
 
             <label for="event-email">Your email</label>
-            <input
-                type="email"
-                id="event-email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+            <input type="email" id="event-email" placeholder="Enter your email" required>
 
             <label for="event-choice">Choose an event</label>
-            <select id="event-choice" name="event" required>
+            <select id="event-choice" required>
                 <option value="">Select an event</option>
-                <option value="International Welcome Meetup">
-                    International Welcome Meetup
-                </option>
-                <option value="Culture Exchange Evening">
-                    Culture Exchange Evening
-                </option>
+                <option>International Welcome Meetup</option>
+                <option>Culture Exchange Evening</option>
             </select>
 
             <button type="submit">Register My Interest</button>
         </form>
 
-        <p id="event-message" role="status" aria-live="polite"></p>
+        <p id="event-message" role="status"></p>
     </section>
 
     <section class="community-cta">
@@ -330,19 +318,11 @@
 </footer>
 
 <script>
-    const eventForm = document.getElementById("event-form");
-
-    eventForm.addEventListener("submit", function(event) {
+    document.getElementById("event-form").onsubmit = function(event) {
         event.preventDefault();
-
-        const name = document.getElementById("event-name").value;
-        const chosenEvent = document.getElementById("event-choice").value;
-
         document.getElementById("event-message").textContent =
-            `Thank you, ${name}! Your interest in the ${chosenEvent} has been recorded in this demo.`;
-
-        eventForm.reset();
-    });
+            "Thank you! Your interest has been recorded in this demo.";
+    };
 </script>
 
 </body>
