@@ -714,3 +714,85 @@ footer a:hover {
         padding: 2rem;
     }
 }
+/* GET INVOLVED PAGE */
+
+#guide-form,
+#volunteer-form {
+    max-width: 650px;
+    margin: 30px auto 60px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e9e3;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(30, 60, 40, 0.07);
+}
+
+#guide-form label,
+#volunteer-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    color: #234b38;
+}
+
+#guide-form input,
+#guide-form select,
+#volunteer-form input,
+#volunteer-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5ded5;
+    border-radius: 8px;
+    background: #fafcf9;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+#guide-form input:focus,
+#guide-form select:focus,
+#volunteer-form input:focus,
+#volunteer-form textarea:focus {
+    outline: 2px solid #7da68a;
+    border-color: #426d50;
+}
+
+#guide-form button,
+#volunteer-form button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #315d43;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#guide-form button:hover,
+#volunteer-form button:hover {
+    background: #23452f;
+    transform: translateY(-2px);
+}
+
+#guide-message,
+#volunteer-message {
+    margin-top: 18px;
+    color: #315d43;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    #guide-form,
+    #volunteer-form {
+        padding: 22px;
+        margin: 20px 10px 40px;
+    }
+
+    #guide-form button,
+    #volunteer-form button {
+        width: 100%;
+    }
+}

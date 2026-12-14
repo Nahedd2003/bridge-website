@@ -1,37 +1,326 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover BRIDGE community events for international students and interns, from welcome meetups to city walks and cultural exchange.">
+    <meta name="description" content="Discover BRIDGE community events for international students and interns, from welcome meetups to cultural exchange.">
     <title>BRIDGE | Community & Events</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .community-hero {
+            background: #f0e2d9;
+            color: #292323;
+            padding: 90px 10%;
+            border-bottom: 1px solid #d9c4b8;
+        }
+
+        .community-hero h1 {
+            max-width: 750px;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1;
+            letter-spacing: -3px;
+            color: #642f3c;
+            margin: 25px 0;
+        }
+
+        .community-hero p {
+            max-width: 580px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #514747;
+        }
+
+        .community-label {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #925b68;
+        }
+
+        .community-section {
+            max-width: 1100px;
+            margin: 75px auto;
+            padding: 0 25px;
+        }
+
+        .community-section > h2,
+        .event-form-section h2,
+        .community-cta h2 {
+            color: #642f3c;
+            font-size: 2.2rem;
+            letter-spacing: -1px;
+        }
+
+        .community-intro {
+            color: #716665;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        .event-card {
+            padding: 38px;
+            min-height: 260px;
+            border-radius: 4px;
+            border-top: 5px solid #925b68;
+            background: #f7f1ed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+
+        .event-card:last-child {
+            background: #e9e1e4;
+            border-top-color: #6d4657;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-number {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #925b68;
+        }
+
+        .event-card h3 {
+            font-size: 1.7rem;
+            line-height: 1.2;
+            color: #642f3c;
+            margin: 28px 0 15px;
+        }
+
+        .event-card p {
+            color: #514747;
+            line-height: 1.8;
+        }
+
+        .event-form-section {
+            background: #f0e2d9;
+            max-width: 850px;
+            margin: 75px auto;
+            padding: 55px;
+        }
+
+        #event-form {
+            display: grid;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        #event-form label {
+            color: #642f3c;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        #event-form input,
+        #event-form select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cdb8b1;
+            border-radius: 3px;
+            background: #fffdfa;
+            color: #292323;
+            font: inherit;
+        }
+
+        #event-form input:focus,
+        #event-form select:focus {
+            outline: 2px solid #925b68;
+        }
+
+        #event-form button {
+            margin-top: 18px;
+            padding: 16px 24px;
+            background: #642f3c;
+            color: white;
+            border: 1px solid #642f3c;
+            border-radius: 3px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        #event-form button:hover {
+            background: #47202b;
+        }
+
+        #event-message {
+            color: #642f3c;
+            font-weight: 600;
+            margin-top: 18px;
+        }
+
+        .community-cta {
+            text-align: center;
+            padding: 55px 20px 85px;
+        }
+
+        .community-cta p {
+            color: #716665;
+            line-height: 1.8;
+        }
+
+        .community-cta a {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 15px 25px;
+            background: #925b68;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .community-cta a:hover {
+            background: #642f3c;
+        }
+
+        @media (max-width: 650px) {
+            .community-hero {
+                padding: 65px 25px;
+            }
+
+            .community-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-form-section {
+                margin: 40px 15px;
+                padding: 30px 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <nav>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="community.html">Community</a>
     <a href="get-involved.html">Get Involved</a>
 </nav>
+
 <main>
-<h1>Find Your People</h1>
-<p>From casual coffee meetups to exploring the city together, BRIDGE creates opportunities to turn a new place into a shared experience.</p>
-<h2>International Welcome Meetup</h2>
-<p>An informal gathering for international students and interns to meet over coffee, exchange experiences and make new friends.</p>
-<h2>Culture Exchange Evening</h2>
-<p>Share traditions, stories, music and food from different cultures in a relaxed and welcoming atmosphere.</p>
-<h2>Interested in Joining an Event?</h2>
-<main>
-<form>
-    <label for="event-name">Your Name:</label>
-    <input type="text" id="event-name" name="name" required>
-    <label for="event-email">Your Email:</label>
-    <input type="email" id="event-email" name="email" required>
-    <button type="submit">Register Interest</button>
-</form>
-<p>Want to do more than attend events?</p>
-<a href="get-involved.html">Become Part of BRIDGE</a>
+
+    <section class="community-hero">
+        <span class="community-label">Meet · Connect · Belong</span>
+        <h1>Find Your People.</h1>
+        <p>
+            A new city feels different when you have people to explore it with.
+            Join BRIDGE events, share experiences and build connections that
+            make a new place feel like home.
+        </p>
+    </section>
+
+    <section class="community-section">
+        <h2>More than just a meetup.</h2>
+        <p class="community-intro">
+            Our events bring international students and interns together
+            through shared experiences, conversations and new discoveries.
+        </p>
+
+        <div class="event-grid">
+
+            <article class="event-card">
+                <div>
+                    <span class="event-number">01 / MEET & CONNECT</span>
+                    <h3>International Welcome Meetup</h3>
+                    <p>
+                        New faces, good coffee and conversations that make
+                        settling into a new city a little easier.
+                        Come meet people who are starting a similar journey.
+                    </p>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <div>
+                    <span class="event-number">02 / SHARE & DISCOVER</span>
+                    <h3>Culture Exchange Evening</h3>
+                    <p>
+                        Share traditions, stories, music and perspectives
+                        from different parts of the world in a relaxed,
+                        welcoming atmosphere.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="event-form-section">
+        <h2>Save your spot.</h2>
+        <p class="community-intro">
+            Interested in joining us? Register your interest and let us know
+            which event you'd like to attend.
+        </p>
+
+        <form id="event-form">
+            <label for="event-name">Your name</label>
+            <input
+                type="text"
+                id="event-name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="event-email">Your email</label>
+            <input
+                type="email"
+                id="event-email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="event-choice">Choose an event</label>
+            <select id="event-choice" name="event" required>
+                <option value="">Select an event</option>
+                <option value="International Welcome Meetup">
+                    International Welcome Meetup
+                </option>
+                <option value="Culture Exchange Evening">
+                    Culture Exchange Evening
+                </option>
+            </select>
+
+            <button type="submit">Register My Interest</button>
+        </form>
+
+        <p id="event-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="community-cta">
+        <h2>Want to make a difference?</h2>
+        <p>
+            You can help create the welcoming community you want to be part of.
+        </p>
+        <a href="get-involved.html">Become Part of BRIDGE</a>
+    </section>
+
+</main>
 
 <footer>
     <h2>Contact Us</h2>
@@ -39,5 +328,22 @@
     <a href="mailto:hello@bridge.example">hello@bridge.example</a>
     <p>© 2026 BRIDGE. Connecting students and interns.</p>
 </footer>
+
+<script>
+    const eventForm = document.getElementById("event-form");
+
+    eventForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("event-name").value;
+        const chosenEvent = document.getElementById("event-choice").value;
+
+        document.getElementById("event-message").textContent =
+            `Thank you, ${name}! Your interest in the ${chosenEvent} has been recorded in this demo.`;
+
+        eventForm.reset();
+    });
+</script>
+
 </body>
 </html>
