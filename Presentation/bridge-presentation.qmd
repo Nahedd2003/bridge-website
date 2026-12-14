@@ -1,0 +1,119 @@
+---
+title: "BRIDGE"
+subtitle: "Helping international students and interns find their way"
+author: "Nahed Abdelshaheed"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    progress: true
+    transition: fade
+    center: false
+    controls: true
+---
+
+## A new city. A fresh start. A community that gets you.
+
+**BRIDGE** is a fictional non-profit concept designed to support international students and interns as they settle into a new city.
+
+---
+
+## The problem
+
+Moving to a new city can mean facing several challenges at once:
+
+- Understanding the local job market.
+- Finding practical information about everyday life.
+- Meeting people and building a sense of community.
+
+BRIDGE brings these areas of support together in one accessible website.
+
+---
+
+## Our mission
+
+To help international students and interns feel more confident, connected and prepared when starting life in a new city.
+
+**The idea:** practical guidance, useful resources and opportunities to connect.
+
+---
+
+## Three areas of support
+
+### 01 · Career guidance
+Support with CVs, job applications, interview preparation and understanding the local job market.
+
+### 02 · Settling into the city
+Practical information and resources to help newcomers navigate everyday life.
+
+### 03 · Building a community
+Events and opportunities to meet people, make connections and feel included.
+
+---
+
+## The website
+
+The website is organised into four connected pages:
+
+- **Home:** introduces BRIDGE and its mission.
+- **Services:** explains the three support areas and provides a basic survival guide and useful resources.
+- **Community:** presents community activities and an event-interest form.
+- **Get Involved:** gives visitors ways to request guidance or volunteer.
+
+---
+
+## Design approach
+
+The visual identity uses a calm, welcoming palette of greens, warm neutrals and clear typography.
+
+The design aims to feel:
+
+- Welcoming rather than institutional.
+- Clear and easy to navigate.
+- Consistent across all four pages.
+- Adaptable to smaller screens.
+
+Photography supports the idea of connection and shared experiences.
+
+---
+
+## How it was built
+
+**HTML** provides the page structure and content.
+
+**CSS** controls the visual design, spacing, typography, layouts and responsive behaviour.
+
+CSS Grid and Flexbox help organise content into flexible page layouts.
+
+The pages share a consistent navigation menu, stylesheet and footer.
+
+---
+
+## Current functionality and scope
+
+BRIDGE is a front-end website prototype.
+
+The forms demonstrate how visitors could request guidance, express interest in events or volunteer. They do not currently send information to a server or create real bookings.
+
+The next development step is to add and test JavaScript interactions and form feedback.
+
+---
+
+## Publishing and evaluation
+
+The project is stored in a public GitHub repository and published through GitHub Pages.
+
+The project can be evaluated through:
+
+- Its page structure and navigation.
+- Visual consistency and responsive layout.
+- The clarity of its content and user journeys.
+- The code and design decisions behind the prototype.
+
+---
+
+## Thank you
+
+**BRIDGE**
+
+New city. New opportunities. New connections.
