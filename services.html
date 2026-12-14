@@ -9,63 +9,120 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* SERVICES PAGE DESIGN */
+        :root {
+            --forest: #26352d;
+            --muted-green: #526b59;
+            --sage: #a8b5a0;
+            --cream: #f7f6f1;
+            --white: #ffffff;
+            --button-green: #24543b;
+            --border: #dfe4dc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--forest);
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--sage);
+            outline-offset: 3px;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--muted-green);
+            z-index: 1000;
+        }
+
+        header {
+            position: relative;
+            z-index: 20;
+        }
+
+        .mobile-menu-button {
+            display: none;
+            border: 1px solid var(--sage);
+            background: var(--cream);
+            color: var(--forest);
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO */
 
         .services-hero {
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
-            gap: 50px;
+            gap: 55px;
             padding: 75px 8%;
-            background: #f3eae3;
+            background: var(--cream);
         }
 
         .services-hero-content {
-            max-width: 550px;
+            max-width: 560px;
         }
 
         .hero-label,
         .section-label {
             display: block;
-            color: #96616a;
+            color: var(--muted-green);
             font-size: 0.75rem;
             font-weight: 700;
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             margin-bottom: 18px;
         }
 
         .services-hero h1 {
-            color: #633541;
+            color: var(--forest);
             font-size: clamp(2.8rem, 5vw, 4.7rem);
             line-height: 1.08;
             letter-spacing: -2px;
             margin: 0 0 24px;
         }
 
-        .services-hero p,
-        .services-intro p,
-        .section-heading > p,
-        .survival-guide-content > p,
-        .resources-intro,
-        .services-cta p {
-            color: #625957;
+        .services-hero-content > p {
+            max-width: 490px;
             line-height: 1.8;
         }
 
         .services-link {
-            display: inline-block;
+            display: inline-flex;
+            gap: 12px;
+            align-items: center;
             margin-top: 20px;
-            color: #633541;
+            color: var(--forest);
             font-weight: 700;
             text-decoration: none;
-            border-bottom: 1px solid #96616a;
-            padding-bottom: 7px;
+            border-bottom: 2px solid var(--sage);
+            padding-bottom: 8px;
+            transition: gap 0.2s ease;
+        }
+
+        .services-link:hover {
+            gap: 19px;
         }
 
         .services-hero-image {
             height: 430px;
             overflow: hidden;
-            border-radius: 4px;
+            border-radius: 8px;
         }
 
         .services-hero-image img {
@@ -73,7 +130,14 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.6s ease;
         }
+
+        .services-hero-image:hover img {
+            transform: scale(1.04);
+        }
+
+        /* INTRODUCTION */
 
         .services-intro {
             max-width: 760px;
@@ -85,18 +149,22 @@
         .services-intro h2,
         .section-heading h2,
         .useful-resources h2 {
-            color: #633541;
+            color: var(--forest);
             font-size: clamp(2rem, 4vw, 2.8rem);
             line-height: 1.2;
             letter-spacing: -1px;
             margin: 0 0 20px;
         }
 
-        /* SERVICE CARDS */
+        .services-intro p {
+            line-height: 1.8;
+        }
+
+        /* SERVICES */
 
         .services-section {
-            padding: 65px 8%;
-            background: #f7f3ef;
+            padding: 75px 8%;
+            background: var(--white);
         }
 
         .section-heading {
@@ -105,12 +173,12 @@
             align-items: end;
             gap: 35px;
             max-width: 1150px;
-            margin: 0 auto 38px;
+            margin: 0 auto 40px;
         }
 
         .section-heading > p {
             max-width: 350px;
-            margin-bottom: 22px;
+            line-height: 1.8;
         }
 
         .services-grid {
@@ -124,24 +192,27 @@
 
         .service-card {
             min-width: 0;
-            min-height: 365px;
-            box-sizing: border-box;
             padding: 30px;
-            border-radius: 5px;
+            border-radius: 7px;
             display: flex;
             flex-direction: column;
-            background: #eee3df;
-            border-top: 5px solid #96616a;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--muted-green);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(38, 53, 45, 0.09);
         }
 
         .city-card {
-            background: #e8e7e1;
-            border-top-color: #8b7964;
+            border-top-color: var(--sage);
         }
 
         .community-card {
-            background: #e9e1e5;
-            border-top-color: #765267;
+            border-top-color: var(--forest);
         }
 
         .service-card-top {
@@ -149,58 +220,86 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .service-number {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: #633541;
+            color: var(--muted-green);
         }
 
         .service-category {
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 1.5px;
-            color: #79565a;
+            color: var(--muted-green);
             text-align: right;
         }
 
         .service-card h3 {
+            color: var(--forest);
             font-size: 1.55rem;
-            line-height: 1.25;
+            line-height: 1.3;
             min-height: 62px;
             display: flex;
             align-items: center;
-            color: #633541;
             margin: 0 0 15px;
         }
 
         .service-card > p {
-            color: #625957;
             line-height: 1.7;
             min-height: 82px;
-            margin: 0 0 25px;
+            margin: 0 0 22px;
         }
 
         .feature-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 9px;
             margin-top: auto;
         }
 
         .feature-item {
             padding: 11px 9px;
-            background: rgba(255, 255, 255, 0.55);
-            color: #514747;
-            font-size: 0.85rem;
+            background: var(--white);
+            color: var(--forest);
+            font-size: 0.84rem;
             line-height: 1.4;
-            min-height: 43px;
+            min-height: 48px;
             box-sizing: border-box;
             display: flex;
             align-items: center;
-            border-radius: 3px;
+            border-radius: 4px;
+        }
+
+        .service-extra {
+            display: none;
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+            line-height: 1.7;
+            font-size: 0.92rem;
+        }
+
+        .service-extra.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .service-toggle {
+            align-self: flex-start;
+            margin-top: 22px;
+            border: none;
+            background: transparent;
+            color: var(--button-green);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .service-toggle:hover {
+            text-decoration: underline;
         }
 
         /* SURVIVAL GUIDE */
@@ -220,10 +319,14 @@
         }
 
         .survival-guide-content h2 {
-            color: #633541;
+            color: var(--forest);
             font-size: 2.5rem;
             line-height: 1.2;
             margin: 0 0 18px;
+        }
+
+        .survival-guide-content > p {
+            line-height: 1.8;
         }
 
         .guide-topics {
@@ -239,23 +342,22 @@
             grid-template-columns: 45px 1fr 25px;
             align-items: center;
             gap: 15px;
-            padding: 16px;
-            background: #f4ede8;
-            border: 1px solid #e5d8d1;
+            padding: 17px;
+            background: var(--white);
+            border: 1px solid var(--border);
             text-align: left;
             cursor: pointer;
-            font: inherit;
-            color: #514747;
+            color: var(--forest);
             transition: background 0.2s ease;
         }
 
         .guide-topic:hover,
         .guide-topic[aria-expanded="true"] {
-            background: #eadbd6;
+            background: var(--cream);
         }
 
         .guide-topic > span:first-child {
-            color: #96616a;
+            color: var(--muted-green);
             font-weight: 700;
         }
 
@@ -264,9 +366,9 @@
             line-height: 1.5;
         }
 
-        .guide-topic .topic-arrow {
-            color: #633541;
-            font-size: 1.2rem;
+        .topic-arrow {
+            color: var(--muted-green);
+            font-size: 1.3rem;
             text-align: center;
             transition: transform 0.2s ease;
         }
@@ -277,22 +379,23 @@
 
         .topic-detail {
             display: none;
-            padding: 15px 20px 18px 76px;
-            background: #fbf8f5;
-            color: #625957;
+            padding: 16px 20px 18px 77px;
+            background: var(--cream);
+            color: var(--forest);
             line-height: 1.7;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         .topic-detail.visible {
             display: block;
+            animation: fadeIn 0.25s ease;
         }
 
-        /* NEW CITY FRAME */
+        /* SIDE PANEL */
 
         .survival-guide-side {
-            background: #633541;
-            color: #fff8f2;
+            background: var(--forest);
+            color: var(--white);
             padding: 40px 30px;
             min-height: 390px;
             box-sizing: border-box;
@@ -301,46 +404,56 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            border-radius: 4px;
+            border-radius: 7px;
         }
 
         .guide-big-text {
             display: block;
             width: 100%;
             font-size: clamp(2.5rem, 4.2vw, 4rem);
-            line-height: 1.12;
+            line-height: 1.15;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-align: center;
-            overflow-wrap: anywhere;
         }
 
         .survival-guide-side p {
             margin: 30px 0 0;
             padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-top: 1px solid var(--sage);
             width: 85%;
-            color: #f0dcd5;
+            color: var(--white);
             font-size: 1rem;
             letter-spacing: 1px;
-            text-align: center;
         }
 
         /* RESOURCES */
 
         .useful-resources {
-            background: #f3eae3;
+            background: var(--cream);
             padding: 75px 8%;
             text-align: center;
         }
 
-        .useful-resources > .section-label {
-            margin-bottom: 15px;
-        }
-
         .resources-intro {
             max-width: 600px;
-            margin: 0 auto 40px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .resource-search {
+            width: min(100%, 430px);
+            box-sizing: border-box;
+            padding: 14px 17px;
+            margin: 0 auto 35px;
+            border: 1px solid var(--sage);
+            border-radius: 6px;
+            background: var(--white);
+            color: var(--forest);
+        }
+
+        .resource-search::placeholder {
+            color: var(--muted-green);
         }
 
         .resources-grid {
@@ -357,21 +470,32 @@
             padding: 30px;
             min-height: 230px;
             box-sizing: border-box;
-            background: #fffaf6;
-            border: 1px solid #e5d8d1;
+            background: var(--white);
+            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            border-radius: 6px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(38, 53, 45, 0.08);
+        }
+
+        .resource-card.hidden {
+            display: none;
         }
 
         .resource-number {
-            color: #96616a;
+            color: var(--muted-green);
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
         }
 
         .resource-card h3 {
-            color: #633541;
+            color: var(--forest);
             font-size: 1.4rem;
             line-height: 1.3;
             min-height: 58px;
@@ -381,12 +505,17 @@
         }
 
         .resource-card p {
-            color: #625957;
             line-height: 1.7;
             margin: 0;
         }
 
-        /* FINAL CTA */
+        .no-results {
+            display: none;
+            margin-top: 25px;
+            color: var(--muted-green);
+        }
+
+        /* CALL TO ACTION */
 
         .services-cta {
             text-align: center;
@@ -396,28 +525,86 @@
         }
 
         .services-cta h2 {
-            color: #633541;
+            color: var(--forest);
             font-size: clamp(2rem, 4vw, 2.8rem);
             line-height: 1.2;
         }
 
+        .services-cta p {
+            line-height: 1.8;
+        }
+
         .services-cta-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
             margin-top: 20px;
             padding: 15px 25px;
-            background: #633541;
-            color: white;
+            background: var(--button-green);
+            color: var(--white);
             text-decoration: none;
             font-weight: 700;
-            border-radius: 3px;
-            transition: background 0.2s ease;
+            border-radius: 6px;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
         .services-cta-button:hover {
-            background: #482530;
+            background: var(--forest);
+            transform: translateY(-3px);
         }
 
-        /* RESPONSIVE DESIGN */
+        /* SCROLL ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BACK TO TOP */
+
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--button-green);
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: 0.25s ease;
+            z-index: 30;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
 
         @media (max-width: 850px) {
             .services-grid,
@@ -439,9 +626,26 @@
         }
 
         @media (max-width: 600px) {
+            .mobile-menu-button {
+                display: block;
+                margin: 10px 20px;
+            }
+
+            header nav {
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            header nav.open {
+                display: flex;
+            }
+
             .services-hero {
                 grid-template-columns: 1fr;
-                padding: 55px 25px;
+                padding: 50px 22px;
+                gap: 30px;
             }
 
             .services-hero-image {
@@ -501,15 +705,37 @@
                 margin: 60px auto;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+<div class="reading-progress" id="reading-progress"></div>
+
 <header>
-    <nav>
+    <button class="mobile-menu-button" id="mobile-menu-button"
+            type="button" aria-expanded="false" aria-controls="main-navigation">
+        Menu
+    </button>
+
+    <nav id="main-navigation">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
+        <a href="services.html" aria-current="page">Services</a>
         <a href="community.html">Community</a>
         <a href="get-involved.html">Get Involved</a>
     </nav>
@@ -527,18 +753,18 @@
                 and opportunities to connect with people.
             </p>
             <a href="#our-services" class="services-link">
-                Explore our services →
+                Explore our services <span>↘</span>
             </a>
         </div>
 
         <div class="services-hero-image">
             <img
-                src="Images/vitaly-gariev-TB5HpfJf7mA-unsplash.jpg"
+                src="Images/vitaly-gariev-IKKaHfoJi3g-unsplash.jpg"
                 alt="Students talking and connecting around a table">
         </div>
     </section>
 
-    <section class="services-intro">
+    <section class="services-intro reveal">
         <span class="section-label">A NEW CHAPTER STARTS HERE</span>
         <h2>More than finding your way around.</h2>
         <p>
@@ -551,7 +777,7 @@
 
     <section class="services-section" id="our-services">
 
-        <div class="section-heading">
+        <div class="section-heading reveal">
             <div>
                 <span class="section-label">WHAT WE OFFER</span>
                 <h2>Support for every step.</h2>
@@ -561,14 +787,13 @@
 
         <div class="services-grid">
 
-            <article class="service-card career-card">
+            <article class="service-card reveal">
                 <div class="service-card-top">
                     <span class="service-number">01</span>
                     <span class="service-category">CAREER</span>
                 </div>
 
                 <h3>Career Guidance</h3>
-
                 <p>
                     Navigate a new professional environment
                     and take practical steps towards your goals.
@@ -580,16 +805,25 @@
                     <div class="feature-item">Local job market</div>
                     <div class="feature-item">Professional development</div>
                 </div>
+
+                <div class="service-extra">
+                    Get support with presenting your experience,
+                    preparing for interviews and understanding
+                    the expectations of the local job market.
+                </div>
+
+                <button class="service-toggle" type="button" aria-expanded="false">
+                    Learn more +
+                </button>
             </article>
 
-            <article class="service-card city-card">
+            <article class="service-card reveal">
                 <div class="service-card-top">
                     <span class="service-number">02</span>
                     <span class="service-category">EVERYDAY LIFE</span>
                 </div>
 
                 <h3>Settling Into the City</h3>
-
                 <p>
                     Make everyday life easier with practical
                     information and guidance for your new surroundings.
@@ -601,16 +835,25 @@
                     <div class="feature-item">Local information</div>
                     <div class="feature-item">Everyday tasks</div>
                 </div>
+
+                <div class="service-extra">
+                    Find your bearings with practical information
+                    about getting around, locating essential services
+                    and managing everyday activities.
+                </div>
+
+                <button class="service-toggle" type="button" aria-expanded="false">
+                    Learn more +
+                </button>
             </article>
 
-            <article class="service-card community-card">
+            <article class="service-card reveal">
                 <div class="service-card-top">
                     <span class="service-number">03</span>
                     <span class="service-category">CONNECTION</span>
                 </div>
 
                 <h3>Building a Community</h3>
-
                 <p>
                     Meet people, share experiences and create
                     meaningful connections in your new city.
@@ -622,6 +865,16 @@
                     <div class="feature-item">Cultural exchange</div>
                     <div class="feature-item">Volunteering</div>
                 </div>
+
+                <div class="service-extra">
+                    Take part in social activities, exchange
+                    experiences with other international students
+                    and discover ways to contribute to your community.
+                </div>
+
+                <button class="service-toggle" type="button" aria-expanded="false">
+                    Learn more +
+                </button>
             </article>
 
         </div>
@@ -629,7 +882,7 @@
 
     <section class="survival-guide">
 
-        <div class="survival-guide-content">
+        <div class="survival-guide-content reveal">
             <span class="section-label">YOUR FIRST STEPS</span>
             <h2>A little help goes a long way.</h2>
             <p>
@@ -684,7 +937,7 @@
             </div>
         </div>
 
-        <div class="survival-guide-side">
+        <div class="survival-guide-side reveal">
             <span class="guide-big-text">NEW<br>CITY.<br>NEW<br>BEGINNING.</span>
             <p>Take it one step at a time.</p>
         </div>
@@ -695,13 +948,20 @@
         <span class="section-label">EXPLORE & DISCOVER</span>
         <h2>Useful Resources</h2>
         <p class="resources-intro">
-            A starting point for finding the information
-            and support you need.
+            Search the topics below to find a starting point
+            for the information and support you need.
         </p>
 
-        <div class="resources-grid">
+        <input
+            type="search"
+            class="resource-search"
+            id="resource-search"
+            placeholder="Search career, city or community..."
+            aria-label="Search useful resources">
 
-            <article class="resource-card">
+        <div class="resources-grid" id="resources-grid">
+
+            <article class="resource-card reveal" data-search="career work cv applications interviews professional">
                 <span class="resource-number">01 / WORK</span>
                 <h3>Career Resources</h3>
                 <p>
@@ -710,7 +970,7 @@
                 </p>
             </article>
 
-            <article class="resource-card">
+            <article class="resource-card reveal" data-search="city living transport local services everyday">
                 <span class="resource-number">02 / CITY</span>
                 <h3>Living in a New City</h3>
                 <p>
@@ -719,7 +979,7 @@
                 </p>
             </article>
 
-            <article class="resource-card">
+            <article class="resource-card reveal" data-search="people community social events connections culture">
                 <span class="resource-number">03 / PEOPLE</span>
                 <h3>Community Connections</h3>
                 <p>
@@ -729,9 +989,13 @@
             </article>
 
         </div>
+
+        <p class="no-results" id="no-results">
+            No matching resources found. Try another search.
+        </p>
     </section>
 
-    <section class="services-cta">
+    <section class="services-cta reveal">
         <span class="section-label">YOUR JOURNEY STARTS HERE</span>
         <h2>You don't have to figure it all out alone.</h2>
         <p>
@@ -739,7 +1003,7 @@
             to meet new people, there's a place for you at BRIDGE.
         </p>
         <a href="get-involved.html" class="services-cta-button">
-            Become part of BRIDGE →
+            Become part of BRIDGE <span>↗</span>
         </a>
     </section>
 
@@ -752,38 +1016,156 @@
     <p>© 2026 BRIDGE. Connecting students and interns.</p>
 </footer>
 
+<button class="back-to-top" id="back-to-top"
+        type="button" aria-label="Back to top">
+    ↑
+</button>
+
 <script>
-    // Expand and collapse the Basic Survival Guide topics.
+    // MOBILE NAVIGATION
+
+    const menuButton = document.getElementById("mobile-menu-button");
+    const navigation = document.getElementById("main-navigation");
+
+    menuButton.addEventListener("click", function() {
+        const isOpen = navigation.classList.toggle("open");
+
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    navigation.querySelectorAll("a").forEach(function(link) {
+        link.addEventListener("click", function() {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "Menu";
+        });
+    });
+
+    // SERVICE CARD DETAILS
+
+    const serviceButtons = document.querySelectorAll(".service-toggle");
+
+    serviceButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            const details = button.previousElementSibling;
+            const isOpen = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", String(!isOpen));
+            details.classList.toggle("visible", !isOpen);
+            button.textContent = isOpen ? "Learn more +" : "Show less −";
+        });
+    });
+
+    // SURVIVAL GUIDE ACCORDION
 
     const guideButtons = document.querySelectorAll(".guide-topic");
 
     guideButtons.forEach(function(button) {
         button.addEventListener("click", function() {
-
-            const detail = button.nextElementSibling;
+            const details = button.nextElementSibling;
             const isOpen = button.getAttribute("aria-expanded") === "true";
 
-            button.setAttribute("aria-expanded", !isOpen);
-            detail.classList.toggle("visible", !isOpen);
+            guideButtons.forEach(function(otherButton) {
+                otherButton.setAttribute("aria-expanded", "false");
+                otherButton.nextElementSibling.classList.remove("visible");
+            });
 
+            if (!isOpen) {
+                button.setAttribute("aria-expanded", "true");
+                details.classList.add("visible");
+            }
         });
     });
 
-    // Smooth scrolling for the Services navigation link.
+    // RESOURCE SEARCH
+
+    const searchInput = document.getElementById("resource-search");
+    const resourceCards = document.querySelectorAll(".resource-card");
+    const noResults = document.getElementById("no-results");
+
+    searchInput.addEventListener("input", function() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        resourceCards.forEach(function(card) {
+            const searchableText = card.dataset.search.toLowerCase();
+            const matches = searchableText.includes(searchTerm);
+
+            card.classList.toggle("hidden", !matches);
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    });
+
+    // SCROLL REVEAL
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("revealed");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(function(element) {
+            revealObserver.observe(element);
+        });
+    } else {
+        revealElements.forEach(function(element) {
+            element.classList.add("revealed");
+        });
+    }
+
+    // READING PROGRESS AND BACK-TO-TOP BUTTON
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function() {
+        const scrollableHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = scrollableHeight > 0
+            ? (window.scrollY / scrollableHeight) * 100
+            : 0;
+
+        progressBar.style.width = progress + "%";
+
+        backToTop.classList.toggle("visible", window.scrollY > 400);
+    });
+
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    // SMOOTH SCROLLING FOR THE SERVICES LINK
 
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         link.addEventListener("click", function(event) {
-
             const target = document.querySelector(link.getAttribute("href"));
 
             if (target) {
                 event.preventDefault();
+
                 target.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
             }
-
         });
     });
 </script>
