@@ -7,6 +7,501 @@
     <meta name="description" content="Discover BRIDGE services for international students and interns, including career guidance, practical city support and community connections.">
     <title>Our Services | BRIDGE</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* SERVICES PAGE DESIGN */
+
+        .services-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 75px 8%;
+            background: #f3eae3;
+        }
+
+        .services-hero-content {
+            max-width: 550px;
+        }
+
+        .hero-label,
+        .section-label {
+            display: block;
+            color: #96616a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            margin-bottom: 18px;
+        }
+
+        .services-hero h1 {
+            color: #633541;
+            font-size: clamp(2.8rem, 5vw, 4.7rem);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 0 0 24px;
+        }
+
+        .services-hero p,
+        .services-intro p,
+        .section-heading > p,
+        .survival-guide-content > p,
+        .resources-intro,
+        .services-cta p {
+            color: #625957;
+            line-height: 1.8;
+        }
+
+        .services-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #633541;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid #96616a;
+            padding-bottom: 7px;
+        }
+
+        .services-hero-image {
+            height: 430px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .services-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .services-intro {
+            max-width: 760px;
+            margin: 85px auto;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .services-intro h2,
+        .section-heading h2,
+        .useful-resources h2 {
+            color: #633541;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin: 0 0 20px;
+        }
+
+        /* SERVICE CARDS */
+
+        .services-section {
+            padding: 65px 8%;
+            background: #f7f3ef;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 35px;
+            max-width: 1150px;
+            margin: 0 auto 38px;
+        }
+
+        .section-heading > p {
+            max-width: 350px;
+            margin-bottom: 22px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .service-card {
+            min-width: 0;
+            min-height: 365px;
+            box-sizing: border-box;
+            padding: 30px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            background: #eee3df;
+            border-top: 5px solid #96616a;
+        }
+
+        .city-card {
+            background: #e8e7e1;
+            border-top-color: #8b7964;
+        }
+
+        .community-card {
+            background: #e9e1e5;
+            border-top-color: #765267;
+        }
+
+        .service-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .service-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #633541;
+        }
+
+        .service-category {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #79565a;
+            text-align: right;
+        }
+
+        .service-card h3 {
+            font-size: 1.55rem;
+            line-height: 1.25;
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            color: #633541;
+            margin: 0 0 15px;
+        }
+
+        .service-card > p {
+            color: #625957;
+            line-height: 1.7;
+            min-height: 82px;
+            margin: 0 0 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .feature-item {
+            padding: 11px 9px;
+            background: rgba(255, 255, 255, 0.55);
+            color: #514747;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            min-height: 43px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            border-radius: 3px;
+        }
+
+        /* SURVIVAL GUIDE */
+
+        .survival-guide {
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            gap: 45px;
+            max-width: 1150px;
+            margin: 90px auto;
+            padding: 0 25px;
+            align-items: stretch;
+        }
+
+        .survival-guide-content {
+            padding: 20px 0;
+        }
+
+        .survival-guide-content h2 {
+            color: #633541;
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        .guide-topics {
+            display: grid;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .guide-topic {
+            width: 100%;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 45px 1fr 25px;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            background: #f4ede8;
+            border: 1px solid #e5d8d1;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+            color: #514747;
+            transition: background 0.2s ease;
+        }
+
+        .guide-topic:hover,
+        .guide-topic[aria-expanded="true"] {
+            background: #eadbd6;
+        }
+
+        .guide-topic > span:first-child {
+            color: #96616a;
+            font-weight: 700;
+        }
+
+        .guide-topic p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .guide-topic .topic-arrow {
+            color: #633541;
+            font-size: 1.2rem;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .guide-topic[aria-expanded="true"] .topic-arrow {
+            transform: rotate(45deg);
+        }
+
+        .topic-detail {
+            display: none;
+            padding: 15px 20px 18px 76px;
+            background: #fbf8f5;
+            color: #625957;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        .topic-detail.visible {
+            display: block;
+        }
+
+        /* NEW CITY FRAME */
+
+        .survival-guide-side {
+            background: #633541;
+            color: #fff8f2;
+            padding: 40px 30px;
+            min-height: 390px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .guide-big-text {
+            display: block;
+            width: 100%;
+            font-size: clamp(2.5rem, 4.2vw, 4rem);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .survival-guide-side p {
+            margin: 30px 0 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            width: 85%;
+            color: #f0dcd5;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* RESOURCES */
+
+        .useful-resources {
+            background: #f3eae3;
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .useful-resources > .section-label {
+            margin-bottom: 15px;
+        }
+
+        .resources-intro {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1150px;
+            margin: 0 auto;
+            text-align: left;
+            align-items: stretch;
+        }
+
+        .resource-card {
+            padding: 30px;
+            min-height: 230px;
+            box-sizing: border-box;
+            background: #fffaf6;
+            border: 1px solid #e5d8d1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-number {
+            color: #96616a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .resource-card h3 {
+            color: #633541;
+            font-size: 1.4rem;
+            line-height: 1.3;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            margin: 25px 0 12px;
+        }
+
+        .resource-card p {
+            color: #625957;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* FINAL CTA */
+
+        .services-cta {
+            text-align: center;
+            max-width: 750px;
+            margin: 85px auto;
+            padding: 0 25px;
+        }
+
+        .services-cta h2 {
+            color: #633541;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        .services-cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: #633541;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 3px;
+            transition: background 0.2s ease;
+        }
+
+        .services-cta-button:hover {
+            background: #482530;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .services-grid,
+            .resources-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .survival-guide {
+                grid-template-columns: 1fr;
+            }
+
+            .survival-guide-side {
+                min-height: 330px;
+            }
+
+            .guide-big-text {
+                font-size: clamp(3rem, 8vw, 4.5rem);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-hero {
+                grid-template-columns: 1fr;
+                padding: 55px 25px;
+            }
+
+            .services-hero-image {
+                height: 280px;
+            }
+
+            .services-intro {
+                margin: 60px auto;
+            }
+
+            .services-section {
+                padding: 55px 20px;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .services-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: auto;
+            }
+
+            .service-card h3,
+            .service-card > p,
+            .resource-card h3 {
+                min-height: 0;
+            }
+
+            .survival-guide {
+                margin: 55px auto;
+                padding: 0 20px;
+            }
+
+            .survival-guide-side {
+                min-height: 300px;
+                padding: 30px 20px;
+            }
+
+            .guide-big-text {
+                font-size: 3rem;
+            }
+
+            .useful-resources {
+                padding: 55px 20px;
+            }
+
+            .resource-card {
+                min-height: auto;
+            }
+
+            .services-cta {
+                margin: 60px auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -22,7 +517,6 @@
 
 <main>
 
-    <!-- HERO -->
     <section class="services-hero">
         <div class="services-hero-content">
             <span class="hero-label">HOW WE CAN HELP</span>
@@ -33,18 +527,17 @@
                 and opportunities to connect with people.
             </p>
             <a href="#our-services" class="services-link">
-                Explore our services <span>↘</span>
+                Explore our services →
             </a>
         </div>
 
         <div class="services-hero-image">
             <img
-                src="images/vitaly-gariev-TB5HpfJf7mA-unsplash.jpg"
+                src="Images/vitaly-gariev-TB5HpfJf7mA-unsplash.jpg"
                 alt="Students talking and connecting around a table">
         </div>
     </section>
 
-    <!-- INTRODUCTION -->
     <section class="services-intro">
         <span class="section-label">A NEW CHAPTER STARTS HERE</span>
         <h2>More than finding your way around.</h2>
@@ -56,7 +549,6 @@
         </p>
     </section>
 
-    <!-- SERVICES -->
     <section class="services-section" id="our-services">
 
         <div class="section-heading">
@@ -135,8 +627,8 @@
         </div>
     </section>
 
-    <!-- SURVIVAL GUIDE -->
     <section class="survival-guide">
+
         <div class="survival-guide-content">
             <span class="section-label">YOUR FIRST STEPS</span>
             <h2>A little help goes a long way.</h2>
@@ -144,25 +636,51 @@
                 Not sure where to begin? Our Basic Survival Guide
                 brings together practical information to help you
                 navigate everyday life in a new city.
+                Select a topic to explore.
             </p>
 
             <div class="guide-topics">
-                <div class="guide-topic">
+
+                <button class="guide-topic" type="button" aria-expanded="false">
                     <span>01</span>
                     <p>Getting around and using public transport</p>
+                    <span class="topic-arrow">+</span>
+                </button>
+                <div class="topic-detail">
+                    Learn about local transport options, travel cards,
+                    routes and the best ways to get around your city.
                 </div>
-                <div class="guide-topic">
+
+                <button class="guide-topic" type="button" aria-expanded="false">
                     <span>02</span>
                     <p>Finding essential local services</p>
+                    <span class="topic-arrow">+</span>
+                </button>
+                <div class="topic-detail">
+                    Find useful information about healthcare facilities,
+                    public offices, supermarkets and other everyday services.
                 </div>
-                <div class="guide-topic">
+
+                <button class="guide-topic" type="button" aria-expanded="false">
                     <span>03</span>
                     <p>Managing everyday tasks</p>
+                    <span class="topic-arrow">+</span>
+                </button>
+                <div class="topic-detail">
+                    Get familiar with practical tasks such as shopping,
+                    understanding local systems and organising daily routines.
                 </div>
-                <div class="guide-topic">
+
+                <button class="guide-topic" type="button" aria-expanded="false">
                     <span>04</span>
                     <p>Understanding local customs and routines</p>
+                    <span class="topic-arrow">+</span>
+                </button>
+                <div class="topic-detail">
+                    Discover local habits, cultural practices and useful
+                    everyday expressions to help you feel more comfortable.
                 </div>
+
             </div>
         </div>
 
@@ -170,9 +688,9 @@
             <span class="guide-big-text">NEW<br>CITY.<br>NEW<br>BEGINNING.</span>
             <p>Take it one step at a time.</p>
         </div>
+
     </section>
 
-    <!-- RESOURCES -->
     <section class="useful-resources">
         <span class="section-label">EXPLORE & DISCOVER</span>
         <h2>Useful Resources</h2>
@@ -213,7 +731,6 @@
         </div>
     </section>
 
-    <!-- CALL TO ACTION -->
     <section class="services-cta">
         <span class="section-label">YOUR JOURNEY STARTS HERE</span>
         <h2>You don't have to figure it all out alone.</h2>
@@ -222,7 +739,7 @@
             to meet new people, there's a place for you at BRIDGE.
         </p>
         <a href="get-involved.html" class="services-cta-button">
-            Become part of BRIDGE <span>↗</span>
+            Become part of BRIDGE →
         </a>
     </section>
 
@@ -234,6 +751,42 @@
     <a href="mailto:hello@bridge.example">hello@bridge.example</a>
     <p>© 2026 BRIDGE. Connecting students and interns.</p>
 </footer>
+
+<script>
+    // Expand and collapse the Basic Survival Guide topics.
+
+    const guideButtons = document.querySelectorAll(".guide-topic");
+
+    guideButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+
+            const detail = button.nextElementSibling;
+            const isOpen = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", !isOpen);
+            detail.classList.toggle("visible", !isOpen);
+
+        });
+    });
+
+    // Smooth scrolling for the Services navigation link.
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+        link.addEventListener("click", function(event) {
+
+            const target = document.querySelector(link.getAttribute("href"));
+
+            if (target) {
+                event.preventDefault();
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        });
+    });
+</script>
 
 </body>
 </html>
